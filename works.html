@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WoRKs</title>
+
+    <link rel="stylesheet" href="./zystyle.css" />
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.js"></script>
+
+</head>
+<body>
+          <section class="portfolio-window">
+        <div class="portfolio">
+          <a href="./index.html"><p id="worktitle">&lt; Home</p></a>
+          <div id="projects"></div>
+        </div>
+      </section>
+</body>
+
+<script>
+      function mediaTag(src) {
+        if (!src) return '';
+        if (src.match(/\.(mp4|webm|mov)$/i)) {
+          return `<video src="${src}" controls autoplay muted loop></video>`;
+        }
+        return `<img src="${src}" />`;
+      }
+
+      try {
+        d3.csv("./assets/projects.csv").then((data) => {
+          let body = document.getElementsByClassName("body");
+          let currentIndex;
+          // 对表格数据进行处理
+          const key = Object.keys(data);
+          const values = Object.values(data);
+          const tableData = [];
+          data.forEach((element) => {
+            const key = Object.keys(element)[0].split(";");
+            const val = Object.values(element)[0].split(";");
+            const rowData = {};
+            key.forEach((item, i) => {
+              rowData[item] = val[i];
+            });
+            tableData.push(rowData);
+          });
+          // 表格插入网页
+          let card = d3
+            .select("#projects")
+            .selectAll("projectCards")
+            .data(tableData)
+            .join("div")
+            .html(
+              (d, i) =>
+                `
+                <div class="projectsTitle">
+                  <p class="ProjectName">${d.ProjectName}</p>
+                  <div class="projectsMeta">
+                    <div class="tag">${d.Category}</div>
+                    <div class="year">${d.Year}</div>
+                  </div>
+                </div>
+                <div class="projectsContent" style="display: none;">
+                  <p class="description">${d.Description}</p>
+                  <div class="projectsImg">
+                    ${d.Video ? `<video src="${d.Video}" controls autoplay muted loop></video>` : ''}
+                    ${mediaTag(d.Source)}
+                    ${mediaTag(d.Source2)}
+                    ${mediaTag(d.Source3)}
+                  </div>
+                </div>
+                `
+            )
+            .attr("class", "projectCards");
+        });
+      } catch (error) {
+        console.log(error, "error");
+      }
+
+      // height of the fixed list of closed projects (+ its 12px bottom offset),
+      // used by the CSS to clip the open project where that list sits
+      function updateBottomHeight() {
+        const win = document.querySelector(".portfolio-window");
+        if (!win.classList.contains("is-open")) return;
+        const h = document.getElementById("projects").offsetHeight + 12;
+        win.style.setProperty("--bottom-h", h + "px");
+      }
+
+      $(function () {
+        setTimeout(() => {
+          $("#projects").accordion({
+            header: "div.projectsTitle",
+            event: "click",
+            active: false,
+            selectedClass: "active",
+            animated: "bounceslide",
+            collapsible: true,
+            activate: function (event, ui) {
+              const win = $(".portfolio-window");
+              win.toggleClass("is-open", ui.newHeader.length > 0);
+              updateBottomHeight();
+            }
+          });
+          $(window).on("resize", updateBottomHeight);
+        }, 2000);
+      });
+    </script>
+</html>
