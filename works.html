@@ -24,7 +24,7 @@
       function mediaTag(src) {
         if (!src) return '';
         if (src.match(/\.(mp4|webm|mov)$/i)) {
-          return `<video src="${src}" controls autoplay muted loop></video>`;
+          return `<video src="${src}" autoplay muted loop playsinline></video>`;
         }
         return `<img src="${src}" />`;
       }
@@ -65,7 +65,7 @@
                 <div class="projectsContent" style="display: none;">
                   <p class="description">${d.Description}</p>
                   <div class="projectsImg">
-                    ${d.Video ? `<video src="${d.Video}" controls autoplay muted loop></video>` : ''}
+                    ${d.Video ? `<video src="${d.Video}" autoplay muted loop playsinline></video>` : ''}
                     ${mediaTag(d.Source)}
                     ${mediaTag(d.Source2)}
                     ${mediaTag(d.Source3)}
