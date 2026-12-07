@@ -113,7 +113,7 @@ header {
     display: flex;
     flex-direction: column;
     gap: 32px;
-    width: 600px;
+    width: 50vw;
     font-size: 16px;
     line-height: 23px;
 }
@@ -144,16 +144,16 @@ header {
 .is-open .portfolio > a {
     position: fixed;
     top: 12px;
-    left: calc(50% - 300px);
-    width: 600px;
+    left: 25vw;
+    width: 50vw;
     z-index: 2;
 }
 
 .is-open #projects {
     position: fixed;
     bottom: 12px;
-    left: calc(50% - 300px);
-    width: 600px;
+    left: 25vw;
+    width: 50vw;
     overflow: visible;
     z-index: 1;
 }
@@ -162,7 +162,7 @@ header {
     position: fixed;
     inset: 0;
     box-sizing: border-box;
-    padding: 197px calc(50% - 300px) calc(var(--bottom-h, 0px) + 129px);
+    padding: 197px 25vw calc(var(--bottom-h, 0px) + 129px);
     overflow-y: auto;
     scrollbar-width: none;
 }
@@ -192,7 +192,7 @@ header {
 
 #projects.ui-accordion .ui-accordion-content {
     border: none;
-    padding: 10px 0 12px;
+    padding: 24px 0;
     overflow: visible;
     width: 100%;
     box-sizing: border-box;
@@ -283,8 +283,10 @@ header {
   gap: 12px;
 }
 
-/* first media spans the full width, the rest sit two per row */
-.projectsImg > :first-child {
+/* first media spans the full width, the rest sit two per row;
+   1.1.jpg (Garden) also gets a full row of its own */
+.projectsImg > :first-child,
+.projectsImg > [src$="/1.1.jpg"] {
   grid-column: 1 / -1;
 }
 
@@ -293,6 +295,13 @@ header {
   width: 100%;
   height: auto;
   display: block;
+}
+
+/* the VK25 recording (1280x764) has a stray edge line on its top row: crop ~3px off the top */
+.projectsContent video[src*="vk-website"] {
+  aspect-ratio: 1280 / 761;
+  object-fit: cover;
+  object-position: bottom;
 }
 
 
